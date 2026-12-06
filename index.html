@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B.Com (CA) Semester 1 Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --card:#ffffff; --ink:#14213d; --muted:#5a6784; --line:#d6deee;
+  --mark:#ffd23f; --mark-ink:#14213d; --margin:#e5484d; --btn:#14213d; --btn-ink:#ffffff;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1526; --card:#172036; --ink:#eef2fb; --muted:#9aa7c4; --line:#2a3656;
+    --mark:#ffd23f; --mark-ink:#14213d; --margin:#ff6b70; --btn:#ffd23f; --btn-ink:#14213d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1526; --card:#172036; --ink:#eef2fb; --muted:#9aa7c4; --line:#2a3656;
+  --mark:#ffd23f; --mark-ink:#14213d; --margin:#ff6b70; --btn:#ffd23f; --btn-ink:#14213d;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; line-height:1.5;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px);
+  background-attachment:local;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px 44px;position:relative}
+.wrap::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.55}
+header{padding:48px 0 24px}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 span{background:var(--mark);color:var(--mark-ink);padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{color:var(--muted);margin:0;max-width:52ch}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:12px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.search{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.search:focus-visible,.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.subject{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px}
+summary::-webkit-details-marker{display:none}
+.code{flex:none;min-width:64px;text-align:center;font-weight:800;padding:8px 6px;border-radius:8px;background:var(--mark);color:var(--mark-ink)}
+.code.native{font-size:1.15rem}
+.name{flex:1}
+.name b{display:block;font-size:1.1rem}
+.name small{color:var(--muted)}
+.count{color:var(--muted);font-size:.85rem}
+.caret{transition:transform .2s}
+details[open] .caret{transform:rotate(90deg)}
+ul{list-style:none;margin:0;padding:0 16px 8px}
+li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+li span{min-width:0}
+.btn{flex:none;font:inherit;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:8px;background:var(--btn);color:var(--btn-ink);text-decoration:none;border:0}
+.btn[aria-disabled="true"]{background:transparent;color:var(--muted);border:1.5px dashed var(--line);pointer-events:none}
+.empty{padding:28px 0;color:var(--muted)}
+footer{margin-top:32px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.caret{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>B.Com (Computer Applications) <span>Semester 1</span> notes</h1>
+  <p class="sub">Important notes for every subject, ready to download as PDF. Pick a subject, then tap a unit.</p>
+</header>
+
+<div class="tools">
+  <input id="q" class="search" type="search" placeholder="Search a subject or unit" aria-label="Search notes">
+  <div class="chips" id="chips"></div>
+</div>
+
+<main id="list"></main>
+<p class="empty" id="none" hidden>No notes match your search. Try a different word.</p>
+<footer>Notes are shared for study help. Check your syllabus for the latest units.</footer>
+</div>
+
+<script>
+/* ---- EDIT HERE: paste each Google Drive "Anyone with the link" URL between the quotes ---- */
+var ITEMS = ["Unit 1","Unit 2","Unit 3","Unit 4","Important Questions"];
+var SUBJECTS = [
+  {code:"English", full:"English", links:{}},
+  {code:"اردو", full:"Urdu", native:true, links:{}},
+  {code:"हिन्दी", full:"Hindi", native:true, links:{}},
+  {code:"తెలుగు", full:"Telugu", native:true, links:{}},
+  {code:"F.A-1", full:"Financial Accounting", links:{}},
+  {code:"BOM-1", full:"Business Organisation and Management", links:{}},
+  {code:"FIT-1", full:"Fundamentals of Information Technology", links:{}}
+];
+/* Example: {code:"F.A-1", ..., links:{"Unit 1":"https://drive.google.com/..."}} */
+
+var list=document.getElementById("list"), chips=document.getElementById("chips"),
+    q=document.getElementById("q"), none=document.getElementById("none"), active="All";
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function buildChips(){
+  var names=["All"].concat(SUBJECTS.map(function(s){return s.full.length>14?s.code:s.full}));
+  chips.innerHTML=names.map(function(n,i){
+    return '<button class="chip" data-i="'+(i-1)+'" aria-pressed="'+(active===(i-1)||(i===0&&active==="All"))+'">'+esc(n)+'</button>';
+  }).join("");
+}
+chips.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  var i=+b.dataset.i; active=i<0?"All":i; buildChips(); render();
+});
+q.addEventListener("input",render);
+
+function render(){
+  var term=q.value.trim().toLowerCase(), shown=0, html="";
+  SUBJECTS.forEach(function(s,i){
+    if(active!=="All"&&active!==i) return;
+    var subjMatch=(s.code+" "+s.full).toLowerCase().indexOf(term)>-1;
+    var rows=ITEMS.filter(function(it){return !term||subjMatch||it.toLowerCase().indexOf(term)>-1});
+    if(!rows.length) return;
+    shown++;
+    var open=(term||active!=="All")?" open":"";
+    html+='<details class="subject"'+open+'><summary><span class="code'+(s.native?' native':'')+'">'+esc(s.code)+'</span>'+
+      '<span class="name"><b>'+esc(s.full)+'</b><small>Semester 1</small></span>'+
+      '<span class="count">'+rows.length+' PDFs</span><span class="caret" aria-hidden="true">›</span></summary><ul>'+
+      rows.map(function(it){
+        var url=s.links[it];
+        return '<li><span>'+esc(it)+'</span>'+(url?
+          '<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">Download PDF</a>':
+          '<a class="btn" aria-disabled="true">Coming soon</a>')+'</li>';
+      }).join("")+'</ul></details>';
+  });
+  list.innerHTML=html; none.hidden=shown>0;
+}
+buildChips(); render();
+</script>
+</body>
+</html>
